@@ -10,7 +10,7 @@ YouTubeアルゴリズム（検索型/ブラウジング型・CTR・視聴維持
 
 - **YouTubeアルゴリズムに沿った企画考案** — 常識破壊8フレーム＋バズ10軸・心理トリガーで「精鋭3案」を考え抜き、企画審査5項目でセルフ採点（5中4未満は作り直し）。台本の上手さより**企画の強さ**を最優先。
 - **冒頭30秒＝4点セット** — ①名乗り＋テーマ ②衝撃的な結論 ③天国と地獄 ④希少性・権威性＋「最後までご覧ください」を毎回この順で構成し、視聴維持率の急落を防ぐ。
-- **日本語校正ゲート（v2 で追加）** — 文頭メタコメント（「結論から言うと」等）・許可取り（「〜させてください」）・AI記号（`**`／`——`）・**英文和訳調**（受け身で行為者を隠す／名詞化／冗長な強調／「〜ですね」で言い切りを弱める／「〜のほう」）・演出比喩・AI造語・タグ規約違反を機械検査。FAIL があるうちは納品しない。
+- **日本語校正ゲート（v2 で追加・v2.3 で強化）** — 文頭メタコメント（「結論から言うと」等）・許可取り（「〜させてください」）・セミナー用語・AI記号（`**`／`——`）・**語尾**（引用の倒置／体言止め／同じ語尾の連続。「〜ですよ」「〜ですよね」は使ってよい）・**英文和訳調**（受け身で行為者を隠す／無生物主語／名詞化／冗長な強調／「〜ですね」で言い切りを弱める／「〜のほう」）・**回りくどい言い回し**（分裂文／「大切なのは〜点です」／段取りの実況／飾りの言葉／論文調の漢語／盛り上げの比喩／「問いを置く」）・AI造語・タグ規約違反を機械検査。FAIL があるうちは納品しない。
 - **Gemini 3.8 Flash による修正パス（任意）** — 指摘された文だけを Gemini が直して元の位置に戻す（`scripts/ja_style_fix.py`）。タグ・沈黙マーカーは触らない。
 - **他AIとの協業（任意）** — GPT（Codex CLI 経由・API課金なし）と Grok（xAI API・X/Web実測）を企画の相談相手として呼ぶスクリプトを同梱。
 - **そのまま編集に流せる** — 出力した台本＋素材台帳は `clbs-youtube-edit` が無改変で読み込み、Premiere XML と完成MP4を生成。
@@ -108,11 +108,11 @@ Claude Code でこのスキルを入れた状態で「YouTube企画考えて」�
 ```
 
 `references/` に教材一式があります：
-- `japanese_style.md` — **日本語表現ルール**（禁止フレーズ／和訳調7原則／演出比喩／直すときの原則）
+- `japanese_style.md` — **日本語表現ルール**（全11節：メタコメント／許可取り／語尾／和訳調／話し言葉でまっすぐ言う／段取り・メタの文／演出・飾り／主語と呼び方／事実の言い方／記号・表記／直すときの原則）
 - `multi_ai_collaboration.md` — Gemini・GPT・Grok を Claude Code / Codex に参加させる考え方と手順
 - `docs/daily_research_prompt.md` — 毎日リサーチ＋ネタ出しタスクの手書き用テンプレート（AI代行なら `docs/AI_RESEARCH_SETUP_GUIDE.md` の方を使う）
-- `example_kikaku_quantum_antenna.md` — 企画書サンプル（どの常識破壊フレーム・審査項目で設計したかの解説）
-- `example_script_quantum_antenna.txt` — 完成台本（編集スキルの練習素材と同じ）
+- `example_kikaku_savings.md` — 企画書サンプル（架空の家計相談チャンネル。常識破壊フレーム・審査項目・日本語で見てほしい所の解説）
+- `example_script_savings.txt` — 完成台本（`qa_script.py --strict` PASS）
 - `example_heygen_script.txt` / `example_media_list.yaml`
 
 ## 日本語校正ゲート
@@ -125,7 +125,7 @@ python3 ~/.claude/skills/clbs-youtube-script-pro/scripts/qa_script.py videos/202
 python3 ~/.claude/skills/clbs-youtube-script-pro/scripts/ja_style_fix.py videos/20260917_xxx/script.txt --strict
 ```
 
-FAIL は禁止フレーズ・許可取り・AI記号・見出し行の残存・タグ番号不一致など「必ず直すもの」。WARN は和訳調の比率・演出比喩・AI造語など「目視で判断するもの」で、`--strict` を付けると和訳調 WARN も FAIL 扱いになります（納品前の基準）。詳しい引数は [`scripts/README.md`](scripts/README.md)。
+FAIL は禁止フレーズ・許可取り・セミナー用語・引用の倒置・AI記号・見出し行の残存・タグ番号不一致など「必ず直すもの」。WARN は和訳調の比率・回りくどい言い回し・体言止め・同じ語尾の連続・演出比喩・AI造語など「目視で判断するもの」で、`--strict` を付けると和訳調と言い回しの WARN も FAIL 扱いになります（納品前の基準）。ショート台本は `--role short` で同じ検査をかけられます。詳しい引数は [`scripts/README.md`](scripts/README.md)。
 
 ## 他のAIを参加させる
 
@@ -147,6 +147,7 @@ clbs-youtube-script-pro（企画考案＋台本＋日本語校正）→ HeyGen�
 
 ## 更新履歴
 
+- **v2.3（2026-11-19）** 日本語表現ルールを全面改訂（語尾・話し言葉でまっすぐ言う・段取りやメタの文・演出と飾り・主語と呼び方・事実の言い方を追加）。`qa_script.py` に語尾・言い回しの検査とショート台本用の `--role short` を追加。見本を量子の回から架空の家計相談の回に差し替え。
 - **v2.2（2026-09-17）** 毎日リサーチの初期設定をAI代行化（`docs/AI_RESEARCH_SETUP_GUIDE.md`・`scripts/make_research_skill.py`・`assets/daily_research_skill_template.md`）。
 - **v2.1（2026-09-17）** セットアップをAI代行化（`docs/AI_SETUP_GUIDE.md`）。
 - **v2.0（2026-09-17）** 日本語校正ゲート（`scripts/qa_script.py`）・Gemini 修正パス（`scripts/ja_style_fix.py`）・日本語表現ルール（`references/japanese_style.md`）・GPT/Grok 相談スクリプト・他AI連携マニュアルを追加。承認ゲートを企画選択と構成承認の2箇所に整理。冒頭30秒を4点セットに更新。
@@ -161,4 +162,4 @@ clbs-youtube-script-pro（企画考案＋台本＋日本語校正）→ HeyGen�
 - 競合リサーチ（前段・任意）: [clbs-youtube-research](https://github.com/conlab-clbs/clbs-youtube-research)
 - 編集（後段）: [clbs-youtube-edit](https://github.com/conlab-clbs/clbs-youtube-edit)
 - 英語版台本: clbs-video-script-en
-- ショート動画台本: clbs-video-script-short
+- ショート動画台本: clbs-short-script

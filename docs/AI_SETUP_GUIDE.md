@@ -40,7 +40,7 @@ git clone https://github.com/conlab-clbs/clbs-youtube-script-pro.git ~/.codex/sk
 
 - 既に同名フォルダがあれば `git pull`。git のクローンでなければ退避してから入れ直す。
 - git が無い環境は `https://github.com/conlab-clbs/clbs-youtube-script-pro/archive/refs/heads/main.zip` を取得して展開し、`clbs-youtube-script-pro-main` の中身を配置先直下に移す。
-- 検証: 配置先直下に `SKILL.md` と `scripts/qa_script.py` があること。`python3 <配置先>/scripts/qa_script.py <配置先>/references/example_script_quantum_antenna.txt` が `PASS` を返すこと。
+- 検証: 配置先直下に `SKILL.md` と `scripts/qa_script.py` があること。`python3 <配置先>/scripts/qa_script.py <配置先>/references/example_script_savings.txt` が `PASS` を返すこと。
 - Claude Code は再起動しないとスキルが `/` 一覧に出ない。再起動の依頼は最後（STEP 5）にまとめて1回だけ出す。ここでは頼まない。
 
 ## STEP 2 Gemini 3.8 Flash（必須）
@@ -77,7 +77,7 @@ macOS で `open -e` を使わせるとき、ターミナルの開き方（Spotli
 ```bash
 python3 <配置先>/scripts/gemini_chat.py --list | grep -i "3.8"
 python3 <配置先>/scripts/gemini_chat.py -p "「今日は天気がいいですね」を友達に話す口調で1文に。答えだけ"
-python3 <配置先>/scripts/ja_style_fix.py <配置先>/references/example_script_quantum_antenna.txt --dry-run
+python3 <配置先>/scripts/ja_style_fix.py <配置先>/references/example_script_savings.txt --dry-run
 ```
 
 - `gemini-3.8-flash` が一覧に出て、2つ目が日本語1文を返せば完了。

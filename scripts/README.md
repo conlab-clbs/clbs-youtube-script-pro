@@ -4,7 +4,7 @@
 
 | スクリプト | 役割 | 必要なもの |
 |---|---|---|
-| `qa_script.py <project または ファイル> [--strict] [--json] [--role auto\|script\|heygen\|draft]` | 台本リンター。禁止フレーズ／許可取り／`**`・`——`／見出し行残存／和訳調（比率WARN、`--strict`でFAIL）／演出比喩／AI造語／タグ番号・閉じ忘れ／Bロール区間の長さ／文末break／`media_list.yaml` との番号整合を検査し `qa_script_report.md` を出力。FAIL があれば exit 1 | なし |
+| `qa_script.py <project または ファイル> [--strict] [--json] [--role auto\|script\|heygen\|draft\|short]` | 台本リンター。禁止フレーズ／許可取り／セミナー用語／`**`・`——`／見出し行残存／語尾（引用の倒置はFAIL、体言止め・短い言い切り・同じ語尾3連続はWARN）／和訳調（比率WARN、`--strict`でFAIL）／言い回し（分裂文・段取りの実況・飾りの言葉など。WARN、`--strict`でFAIL）／演出比喩／AI造語／タグ番号・閉じ忘れ／Bロール区間の長さ／文末break／`media_list.yaml` との番号整合を検査し `qa_script_report.md` を出力。FAIL があれば exit 1 | なし |
 | `ja_style_fix.py <script.txt> [--all] [--strict] [--dry-run]` | qa_script が拾った文だけを Gemini 3.8 Flash に直させ、元の位置に戻す（タグ・break不変、`.bak_日時` に退避、修正後に再検査） | `GEMINI_API_KEY` |
 | `gemini_chat.py [-m gemini-3.8-flash] -p "…" \| -f prompt.md [--system rules.md] [-o out.txt] [--json] [--list]` | Gemini API 最小クライアント。本文執筆や言い換えを Gemini に振るときの土台 | `GEMINI_API_KEY` |
 | `gpt_consult.py ask\|reply --out <dir> --name <topic> -f prompt.md [--model gpt-6-astra] [--effort medium\|high]` | GPT に企画相談（Codex CLI 経由・ChatGPTサブスク枠、API課金なし）。`reply` で同じセッションを継続 | `codex login` 済み |
