@@ -8,7 +8,7 @@ version: 2.4.0
 
 > 🔄 **バージョン自己確認（任意・失敗しても続行）**: 着手前に `https://raw.githubusercontent.com/conlab-clbs/clbs-youtube-script-pro/main/SKILL.md` を取得し、冒頭の `version:` がこのファイルより新しければ「更新があります。`git -C ~/.claude/skills/clbs-youtube-script-pro pull` で更新できます」と1行伝える。取得できなければ何も言わず作業を続ける。
 
-> ⚠️ **Takumi量子論チャンネル（@takumi_coach / @takumi-qbc）の台本は、本スキルではなく専用の `takumi-youtube-script-pro` を使うこと。** Takumi固有のナレーション文体・Fish読み辞書・表記/タグ規約が組み込まれている。本スキルは汎用ジャンル向け。
+> ⚠️ **特定のチャンネル専用の台本スキル（そのチャンネル固有の文体・読み辞書・タグ規約を組み込んだもの）が入っている場合は、そちらを優先すること。** 本スキルは汎用ジャンル向け。
 
 顔出しアバター動画（HeyGen等）の**企画考案 → 台本執筆**を一気通貫で行い、後段の **clbs-youtube-edit**（編集スキル）にそのまま投入できる `script.txt` / `heygen_script.txt` / `media_list.yaml` を出力する。
 
@@ -211,7 +211,7 @@ python3 <このスキルのルート>/scripts/qa_script.py videos/YYYYMMDD_<titl
 
 ## 冒頭30秒フック構成テンプレート（4点セット・毎回必須）
 
-全チャンネル共通（Takumi・CLBS全クライアント）。**毎回の台本で、冒頭30秒をこの4点・この順序で構成する。**
+全チャンネル共通。**毎回の台本で、冒頭30秒をこの4点・この順序で構成する。**
 
 ```
 1 名乗りと本日のテーマ
