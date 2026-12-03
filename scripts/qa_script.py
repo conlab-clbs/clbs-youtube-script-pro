@@ -42,8 +42,10 @@ BANNED_PHRASES += [
     "どうか覚えておいて",   # 懇願調 →「覚えておいてください」
 ]
 
-# 例外: 冒頭30秒の②「衝撃的な結論を先に言いますけど」は本人指定の型（禁止対象に含めない）
-ALLOWED_PHRASES = ["衝撃的な結論を先に言いますけど"]
+# 例外: 冒頭30秒の②の言い出し（禁止対象に含めない）。言い方は毎回変える
+ALLOWED_PHRASES = ["衝撃的な結論を先に言いますけど", "衝撃的な話なんですけど", "意外な話なんですが"]
+# 決まり文句として毎回使うとテンプレ感が出る言い出し（WARN）
+TEMPLATE_OPENERS = ["衝撃的な結論を先に言いますけど"]
 
 # 対面セミナー前提の言葉（視聴者は画面の向こうで一人で見ている）
 SEMINAR_PHRASES = ["持って帰ってほしい", "持って帰っていただ", "会場の皆さん", "お手元の"]
@@ -61,6 +63,7 @@ DECOR_PHRASES = [
     "ところが、です", "ひびを入れ", "扉を閉ざ", "扉が開", "光を当て", "土俵に乗", "土俵に上が",
     "テーブルの上に乗", "影を落と", "という言い方は、一度もしません", "という言い方を、一度もしません",
     "立ち止まり", "立ち止まって", "立ち止まります", "素通り", "寄り道", "歩みを進め", "ここまで歩いて",
+    "と呼んでいます", "と呼んでいる", "と名付けて",   # 名付け宣言（「これを〜と呼んでいます」は聞き手に意味が伝わらない）
 ]
 
 AI_COINED_RE = re.compile(r"[ァ-ヶー]{3,}[0-9０-９]+")
@@ -174,6 +177,9 @@ def lint_text(path: Path, role: str, lint: Lint, strict: bool, style: bool = Tru
     for sent in (all_sents if style else []):
         plain = sent.rstrip("。！？")
         check = sent
+        for ph in TEMPLATE_OPENERS:
+            if ph in sent:
+                lint.warn(f"{name} 冒頭の言い出し「{ph}」はテンプレ感が出る（毎回言い方を変える。例「意外な話なんですが」「衝撃的な話なんですけど」）:「{sent[:30]}」", sent)
         for ok in ALLOWED_PHRASES:
             check = check.replace(ok, "")
         for ph in BANNED_PHRASES:

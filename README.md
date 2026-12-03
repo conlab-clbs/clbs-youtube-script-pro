@@ -145,8 +145,17 @@ FAIL は禁止フレーズ・許可取り・セミナー用語・引用の倒置
 clbs-youtube-script-pro（企画考案＋台本＋日本語校正）→ HeyGenで video.mp4 生成 → clbs-youtube-edit（編集）→ 完成動画
 ```
 
+## バージョン確認
+
+- **手元のバージョン**: `SKILL.md` 冒頭（YAML frontmatter）の `version:` を見る。変更履歴は [CHANGELOG.md](CHANGELOG.md)。
+- **AIに確認させる場合**: 「clbs-youtube-script-pro が最新か確認して」と頼む。AIは次を行う。
+  1. `https://raw.githubusercontent.com/conlab-clbs/clbs-youtube-script-pro/main/SKILL.md` を取得し、`version:` を読む。
+  2. 手元の `~/.claude/skills/clbs-youtube-script-pro/SKILL.md` の `version:` と比べる。
+  3. 手元のほうが古ければ `git -C ~/.claude/skills/clbs-youtube-script-pro pull` で更新する。
+
 ## 更新履歴
 
+- **v2.4（2026-12-03）** 冒頭30秒②の言い出しを毎回変える（「衝撃的な結論を先に言いますけど」の連発をWARN）、「私はこれを〇〇と呼んでいます」型の名付け宣言と指す先の曖昧な「これ」を避ける。バージョン確認手順を追加。
 - **v2.3（2026-11-19）** 日本語表現ルールを全面改訂（語尾・話し言葉でまっすぐ言う・段取りやメタの文・演出と飾り・主語と呼び方・事実の言い方を追加）。`qa_script.py` に語尾・言い回しの検査とショート台本用の `--role short` を追加。見本を量子の回から架空の家計相談の回に差し替え。
 - **v2.2（2026-09-17）** 毎日リサーチの初期設定をAI代行化（`docs/AI_RESEARCH_SETUP_GUIDE.md`・`scripts/make_research_skill.py`・`assets/daily_research_skill_template.md`）。
 - **v2.1（2026-09-17）** セットアップをAI代行化（`docs/AI_SETUP_GUIDE.md`）。
